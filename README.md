@@ -4,9 +4,9 @@ This repository keeps the skills I use across projects in `~/.agents/skills`. Gi
 
 ## Start here
 
-Browse the [prompt examples](skills/examples.md) by situation. Each example has a prompt you can copy into Codex and adapt to your project.
+Browse the [prompt examples](skills/examples.md) by situation. Each example has a prompt you can copy into Codex or pi and adapt to your project. Both agents load the skills from `~/.agents/skills`; the examples use the `$skill` syntax.
 
-- Work out open product decisions before implementation. [`$grill-me`](skills/grill-me/SKILL.md)
+- Work out open product decisions before implementation. [`$grill-me`](skills/grill-me/SKILL.md) is the manual entry point (the agent never invokes it on its own) and starts [`$grilling`](skills/grilling/SKILL.md), which runs the question rounds.
 - Build agreed behavior one failing test at a time. [`$tdd`](skills/tdd/SKILL.md)
 - Review and approve an intermediate result before moving to the next phase. Combine this with `$tdd` when a phase changes behavior. [`$phased-delivery`](skills/phased-delivery/SKILL.md)
 - Make an intermittent bug repeatable or measure a slowdown before fixing it. [`$diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md)
@@ -16,6 +16,7 @@ Browse the [prompt examples](skills/examples.md) by situation. Each example has 
 
 - `skills/<name>/SKILL.md` defines each skill. Some directories also contain reference material, scripts, or agent metadata.
 - The skill lockfile records installation and source metadata for managed skills. [`.skill-lock.json`](.skill-lock.json)
+- Local skills are not in the lockfile and are edited only here: `gherkin-scenarios`, `pair`, `phased-delivery`, `ponytail-local`, `research-and-learn`, `rex`, `security-review`, and `tuios`.
 
 ## Maintaining the collection
 
