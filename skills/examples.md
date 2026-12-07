@@ -34,6 +34,10 @@ Start with a test when you can describe the expected result and how to observe i
 
 > Use `$tdd` to preserve the selected date range when a user switches reports. Propose the public interface where you’d test it and confirm it with me. Then write one failing test for the behavior and make the smallest change that passes it.
 
+### You want to reuse what the app already provides
+
+> Use `$ponytail-local` to add a button that copies the report ID. Check whether the app already has a copy button or a clipboard helper. Use the platform clipboard API if the app has no equivalent.
+
 ### You can reproduce a bug and know what should happen
 
 > Use `$tdd` to fix the invoice report that excludes invoices dated on the selected end date. I can reproduce it by selecting May 1 through May 31 with an invoice dated May 31. Propose a test through the report query interface and confirm that seam with me. Then show that the regression test fails before the fix and passes afterward.
@@ -53,6 +57,12 @@ Start with a test when you can describe the expected result and how to observe i
 ### You want to approve intermediate results on a larger feature
 
 > Use `$phased-delivery` and `$tdd` to add saved report filters. Outline the work and detail the first independently verifiable phase. Include its completion check and proposed test seam so I can approve both together. My first priority is saving and restoring one filter through the existing report screen.
+
+### You want to simplify navigation in verified phases
+
+> Use `$phased-delivery`, `$tdd`, and `$ponytail-local`. Remove “Inicio” and “Componentes” from the menu. Remove the pages and related code where they have no other uses. After login, open “Viajes a Preparar” directly.
+>
+> Use `$grill-me` if there are open product decisions. Once I’ve approved the final phase, use `$code-review` with the starting commit as the review base and the agreed requirements as the spec. Generate the Gherkin scenarios after review and approval of any required corrections.
 
 ### You’ve reviewed a phase and want the next one to start
 
