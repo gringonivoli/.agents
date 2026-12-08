@@ -64,6 +64,12 @@ Start with a test when you can describe the expected result and how to observe i
 >
 > Use `$grill-me` if there are open product decisions. Once I’ve approved the final phase, use `$code-review` with the starting commit as the review base and the agreed requirements as the spec. Generate the Gherkin scenarios after review and approval of any required corrections.
 
+### You want the whole flow, from implementation to acceptance scenarios
+
+> Use `$full-cycle`. Remove “Inicio” and “Componentes” from the menu. Remove the pages and related code where they have no other uses. After login, open “Viajes a Preparar” directly.
+
+`$full-cycle` replaces listing the skills yourself. It records the starting commit, delivers in phases with `$tdd` and `$ponytail-local`, and uses `$grill-me` if product decisions are open. After you approve the final phase, it runs `$code-review` against the starting commit and the agreed requirements. It generates the Gherkin scenarios only after the review and the corrections you approve.
+
 ### You’ve reviewed a phase and want the next one to start
 
 Send this as a follow-up in the active task after reviewing the completed phase and the proposed next one.
