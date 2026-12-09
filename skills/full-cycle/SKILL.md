@@ -17,6 +17,23 @@ This skill composes other skills. Read each one's SKILL.md from the linked path 
 
 Precedence: the user's instructions, then this skill, then the composed skills.
 
+## Open product decisions throughout the cycle
+
+At any point in the flow, use [`grilling`](../grilling/SKILL.md) when an open
+product decision affects expected behavior or acceptance criteria. This includes
+planning, work within or between phases, iteration after user feedback, code
+review, and drafting or revising Gherkin scenarios. Invoking `full-cycle` already
+authorizes `grilling` whenever this condition arises.
+
+Check the agreed requirements and investigate facts you can verify yourself.
+If the user's feedback already settles the decision, apply it within the current
+approval. If a choice remains open, pause the affected work and use `grilling`
+before committing to an outcome.
+
+Once the user confirms the decision, record it in the agreed requirements.
+Revisit any affected work, tests, or scenarios, and resume the flow under its
+existing approval rules.
+
 ## 0. Start
 
 - Record `git rev-parse HEAD` and the current branch, and tell the user. This is the review base for step 3. If this is not a git repo, ask for a base.
@@ -30,8 +47,6 @@ Apply together:
 - [`phased-delivery`](../phased-delivery/SKILL.md): phases, approvals, critical review per phase. Small change: one phase, one approval, no extra per-phase independent review.
 - [`tdd`](../tdd/SKILL.md): test-first. Put the proposed seams in each phase proposal; approving the phase confirms them. Pure deletions need no red test; verify with existing checks.
 - [`ponytail-local`](../ponytail-local/SKILL.md): the smallest complete implementation.
-
-Open product decisions: run [`grilling`](../grilling/SKILL.md) (what `$grill-me` starts) before proposing the plan for the affected part, and again if a later phase exposes a new one. Look up facts in the code yourself; grill only on decisions that change behavior.
 
 Keep a short list of agreed requirements (task text, grilling outcomes, phase decisions, user corrections). Update it whenever the user changes something. Show it with the review base from step 0 in each approval request, so the user can correct it and both survive a long session.
 
