@@ -23,11 +23,15 @@ instead of grouping them under a broad milestone such as a complete screen. Keep
 implementation, verification, and corrections for the same result together rather
 than creating phases per file or test.
 
+Prefer the earliest verifiable result that gives the user a meaningful opportunity
+to steer the remaining work. Before proposing a phase, check whether a smaller step
+would let the user validate an assumption or approve a result before dependent work
+begins. If so, end the phase there.
+
 Detail only the next phase: its objective, included work, and concrete completion
 check. Keep later phases as an adjustable outline of similarly bounded steps,
-refining them with what the current phase reveals. Size phases for focused review
-and an early opportunity for user steering. A simple task may need only one phase;
-do not impose fixed phase counts, file limits, or time budgets.
+refining them with what the current phase reveals. A simple task may need only one
+phase; do not impose fixed phase counts, file limits, or time budgets.
 
 Present the plan and the first concrete phase before implementing it. A request to
 implement an agreed plan authorizes its first phase when the host allows execution;
