@@ -3,15 +3,16 @@ name: full-cycle
 description: >-
   Run a change from first request to acceptance scenarios: phased delivery with
   TDD and the smallest complete implementation, optional grilling on open
-  decisions, a code review against the agreed requirements, then Gherkin
-  scenarios. Wider than phased-delivery, which covers only the build phase. Use
-  only when the user explicitly invokes full-cycle.
+  decisions, a code review against the agreed requirements, and approval of any
+  implemented review corrections before Gherkin scenarios. Wider than
+  phased-delivery, which covers only the build phase. Use only when the user
+  explicitly invokes full-cycle.
 disable-model-invocation: true
 ---
 
 # Full cycle
 
-The user's message after the invocation is the task. Keep this flow active for that task across turns until step 4 is delivered.
+The user's message after the invocation is the task. Keep this flow active for that task across turns until step 5 is delivered.
 
 This skill composes other skills. Read each one's SKILL.md from the linked path when its step starts; some are manual-only and do not appear in the host's skill list. Invoking full-cycle counts as explicit invocation of every skill linked here. If a linked file is missing, report it instead of claiming to have applied it.
 
@@ -31,8 +32,12 @@ approval. If a choice remains open, pause the affected work and use `grilling`
 before committing to an outcome.
 
 Once the user confirms the decision, record it in the agreed requirements.
-Revisit any affected work, tests, or scenarios, and resume the flow under its
-existing approval rules.
+
+## Revisiting completed steps
+
+When an agreed change affects a completed step, return to the earliest step
+that needs revision. Carry forward work and approvals that still apply. Repeat
+the affected verification, review, and approvals before advancing again.
 
 ## 0. Start
 
@@ -50,9 +55,9 @@ Apply together:
 
 Keep a short list of agreed requirements (task text, grilling outcomes, phase decisions, user corrections). Update it whenever the user changes something. Show it with the review base from step 0 in each approval request, so the user can correct it and both survive a long session.
 
-## 2. Final approval
+## 2. Approve the final phase
 
-Wait for the user to approve the final phase. This flow postpones `phased-delivery`'s Gherkin step until after the review (step 4).
+Wait for the user to approve the final phase. This flow postpones `phased-delivery`'s Gherkin step until step 5.
 
 ## 3. Review
 
@@ -63,8 +68,28 @@ Use [`code-review`](../code-review/SKILL.md):
 - Give the reviewers the pre-existing paths from step 0: they must ignore pre-existing changes and mark findings in files changed both before and during the task as uncertain attribution.
 - If sub-agents are unavailable, do both axes yourself and say so.
 
-If there are no findings, go to step 4. Otherwise wait for the user to choose which corrections to make. Apply them (behavior changes test-first; behavior-preserving refactors run the existing tests), then verify and report. If behavior or scope changed, update the requirements list and wait for approval.
+If there are no findings, go to step 5. Otherwise, wait for the user to choose
+which corrections to make. If the user chooses to keep the implementation as it
+is, go to step 5. Apply the selected corrections test-first for behavior
+changes, and run existing tests for behavior-preserving refactors. Then go to
+step 4.
 
-## 4. Gherkin
+## 4. Approve the implemented review corrections
 
-Generate the scenarios as `phased-delivery` describes, using [the scenario guidelines](../gherkin-scenarios/references/scenario-guidelines.md). If any change is requested after they are delivered, regenerate them.
+Verify the corrections and report what changed, the verification results, and
+any unresolved review findings. Update the agreed requirements if behavior or
+scope changed.
+
+Ask the user to approve the implemented result, including behavior-preserving
+corrections. Wait for explicit approval of that result before drafting Gherkin
+scenarios. If the user requests adjustments within the selected corrections,
+apply the same implementation and verification rules, report the updated
+result, and request approval again.
+
+## 5. Gherkin
+
+Generate the scenarios as `phased-delivery` describes, using
+[the scenario guidelines](../gherkin-scenarios/references/scenario-guidelines.md).
+Handle scenario-only feedback in this step. If feedback requires changing the
+approved implementation, return to step 1 and draft or revise the scenarios
+after the updated implementation goes through review and approval.

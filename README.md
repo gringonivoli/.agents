@@ -11,7 +11,7 @@ In pi, `$skill` does not load a skill. Write `/skill:name` at the start of the m
 - Work out open product decisions before implementation. [`$grill-me`](skills/grill-me/SKILL.md) is the manual entry point (the agent never invokes it on its own) and starts [`$grilling`](skills/grilling/SKILL.md), which runs the question rounds.
 - Build agreed behavior one failing test at a time. [`$tdd`](skills/tdd/SKILL.md)
 - Review and approve an intermediate result before moving to the next phase. Combine this with `$tdd` when a phase changes behavior. [`$phased-delivery`](skills/phased-delivery/SKILL.md)
-- Run a change from first request to acceptance scenarios: phased delivery, TDD, review, then Gherkin. [`$full-cycle`](skills/full-cycle/SKILL.md)
+- Run a change from first request to acceptance scenarios with phased delivery, TDD, code review, and approval of any implemented review corrections before Gherkin. [`$full-cycle`](skills/full-cycle/SKILL.md)
 - Make an intermittent bug repeatable or measure a slowdown before fixing it. [`$diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md)
 - Check a committed branch against both the repo’s standards and the originating spec. [`$code-review`](skills/code-review/SKILL.md)
 

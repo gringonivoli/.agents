@@ -68,7 +68,7 @@ Start with a test when you can describe the expected result and how to observe i
 
 > Use `$full-cycle`. Remove “Inicio” and “Componentes” from the menu. Remove the pages and related code where they have no other uses. After login, open “Viajes a Preparar” directly.
 
-`$full-cycle` replaces listing the skills yourself. It records the starting commit, delivers in phases with `$tdd` and `$ponytail-local`, and uses `$grill-me` if product decisions are open. After you approve the final phase, it runs `$code-review` against the starting commit and the agreed requirements. It generates the Gherkin scenarios only after the review and the corrections you approve.
+`$full-cycle` replaces listing the skills yourself. It records the starting commit, delivers in phases with `$tdd` and `$ponytail-local`, and uses `$grill-me` if product decisions are open. After you approve the final phase, it runs `$code-review` against the starting commit and the agreed requirements. You choose which findings to address. If corrections are implemented, you approve the verified result before it drafts the Gherkin scenarios.
 
 ### You’ve reviewed a phase and want the next one to start
 
