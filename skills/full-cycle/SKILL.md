@@ -53,6 +53,10 @@ Apply together:
 - [`tdd`](../tdd/SKILL.md): test-first. Put the proposed seams in each phase proposal; approving the phase confirms them. Pure deletions need no red test; verify with existing checks.
 - [`ponytail-local`](../ponytail-local/SKILL.md): the smallest complete implementation.
 
+Once the phase's tests pass, complete any behavior-preserving refactoring needed
+for its agreed outcome. Rerun the relevant tests before presenting the phase
+for approval.
+
 Keep a short list of agreed requirements (task text, grilling outcomes, phase decisions, user corrections). Update it whenever the user changes something. Show it with the review base from step 0 in each approval request, so the user can correct it and both survive a long session.
 
 ## 2. Approve the final phase

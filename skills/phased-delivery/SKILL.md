@@ -17,21 +17,25 @@ relevant technical skills.
 ## Agree on small phases
 
 Ground the proposal in the relevant implementation, tests, and available data.
-Make each phase one bounded, independently verifiable technical step; it may leave
-the overall feature incomplete. Separate results that can be reviewed individually
-instead of grouping them under a broad milestone such as a complete screen. Keep
-implementation, verification, and corrections for the same result together rather
-than creating phases per file or test.
+Work backward from the agreed outcome. Choose the smallest phase in which the
+user can approve one independently verifiable behavior or technical decision
+that later work is expected to preserve. A later phase can extend the same code
+while keeping that decision intact.
 
-Prefer the earliest verifiable result that gives the user a meaningful opportunity
-to steer the remaining work. Before proposing a phase, check whether a smaller step
-would let the user validate an assumption or approve a result before dependent work
-begins. If so, end the phase there.
+Look ahead for work the plan already expects to introduce and then replace.
+Try reordering the steps or splitting by behavior so each review stays small.
+For example, when two routes need replacing, consider migrating one destination
+and its agreed redirect together before moving the other.
+Keep intermediate implementation steps, tests, and refactoring within the
+authorized phase. If an open UX choice would change the implementation, a
+sketch or interaction example can settle it early. When temporary code must
+ship, include its purpose and the condition for removing it in the review.
 
-Detail only the next phase: its objective, included work, and concrete completion
-check. Keep later phases as an adjustable outline of similarly bounded steps,
-refining them with what the current phase reveals. A simple task may need only one
-phase; do not impose fixed phase counts, file limits, or time budgets.
+For each proposed phase, state briefly what the user would approve and how
+they could check it. Split independent decisions that can be reviewed on their
+own. Detail the scope of the next phase and keep later phases as an adjustable
+outline. A simple task may need only one phase. Let the decisions determine
+the boundaries without fixed phase counts, file limits, or time budgets.
 
 Present the plan and the first concrete phase before implementing it. A request to
 implement an agreed plan authorizes its first phase when the host allows execution;
