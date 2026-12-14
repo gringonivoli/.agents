@@ -14,28 +14,48 @@ active for that task across turns until the user changes the agreement. Respect
 the host's operating mode, permissions, and the repository's instructions and
 relevant technical skills.
 
-## Agree on small phases
+## Find the smallest result a person can review
 
-Ground the proposal in the relevant implementation, tests, and available data.
-Work backward from the agreed outcome. Choose the smallest phase in which the
-user can approve one independently verifiable behavior or technical decision
-that later work is expected to preserve. A later phase can extend the same code
-while keeping that decision intact.
+Use this process when creating or revising a plan and before proposing each
+next phase, even for a small change:
 
-Look ahead for work the plan already expects to introduce and then replace.
-Try reordering the steps or splitting by behavior so each review stays small.
-For example, when two routes need replacing, consider migrating one destination
-and its agreed redirect together before moving the other.
-Keep intermediate implementation steps, tests, and refactoring within the
-authorized phase. If an open UX choice would change the implementation, a
-sketch or interaction example can settle it early. When temporary code must
-ship, include its purpose and the condition for removing it in the review.
+1. Inspect the implementation, tests, and available data. Identify the requested
+   operations, rules, and contracts. Order them by dependency, not by layer.
+2. For each candidate, ask: could the user approve part of this now and request
+   changes to the rest later? Split there and repeat while the smaller result
+   has a clear purpose, can be checked without future work, and will survive
+   later phases. It may build on an earlier approved result.
+3. Stop before the split leaves isolated methods, wiring, or tests that only
+   make sense with the next change. Keep the implementation, tests, corrections,
+   and refactoring for one result together. Files and TDD cycles are not phases.
 
-For each proposed phase, state briefly what the user would approve and how
-they could check it. Split independent decisions that can be reviewed on their
-own. Detail the scope of the next phase and keep later phases as an adjustable
-outline. A simple task may need only one phase. Let the decisions determine
-the boundaries without fixed phase counts, file limits, or time budgets.
+A person can review a technical contract in the diff and its tests without a
+runnable demo or a new product decision. Give even a routine contract its own
+phase when it meets the criteria above.
+
+For example, don't plan “backend for all saved filters → frontend for all
+saved filters.” If saving needs a new, reviewable persistence contract, start
+with that contract and its tests. If it already exists, start with saving a
+filter and seeing it listed after reload. Applying a saved filter and deleting
+one are separate later results.
+
+Look ahead for work the plan would introduce and then replace. Reorder it to
+avoid throwaway work. For example, retire a login destination together with its
+replacement redirect before retiring an unrelated page. If an open UX choice
+would change the implementation, a sketch or interaction example can settle it
+early. When temporary code must ship, include its purpose and removal condition
+in the review.
+
+## Propose the phases
+
+For each phase, name the result to approve and give a concrete check: an action
+and expected outcome, or a rule to inspect in the diff and the test or other
+evidence that demonstrates it. “Tests pass” alone is not a check. Detail only
+the next phase, including what stays out. Keep later phases adjustable.
+
+If proposing just one phase, explain in one sentence why a smaller cut would
+lose context or leave nothing independently verifiable. Don't set quotas for
+phases, files, lines, or time.
 
 Present the plan and the first concrete phase before implementing it. A request to
 implement an agreed plan authorizes its first phase when the host allows execution;
@@ -55,11 +75,12 @@ broad, pause further implementation and propose a smaller boundary for the user'
 approval. Report what is complete and what remains; do not declare the original
 phase complete while agreed work is still pending.
 
-At the phase boundary, report the result, verification performed, limitations, and
-any unresolved findings. Propose the next phase concretely and stop for the user's
-approval. While waiting, read-only exploration may prepare the proposal, but do
-not implement the next phase. Passing tests, reviewer agreement, silence, and
-elapsed time are not approval.
+At each boundary, compare the actual result with the proposed check. Report
+the evidence, limitations, and unresolved findings. If work remains, propose
+the next phase concretely and stop for the user's approval. While waiting,
+read-only exploration may prepare the proposal, but do not implement the next
+phase. Passing tests, reviewer agreement, silence, and elapsed time are not
+approval.
 
 Interpret approval in context rather than requiring a fixed phrase. Approval of
 a proposed next phase, or acceptance with a clear request to continue, authorizes

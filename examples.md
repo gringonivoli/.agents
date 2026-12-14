@@ -56,7 +56,9 @@ Start with a test when you can describe the expected result and how to observe i
 
 ### You want to approve intermediate results on a larger feature
 
-> Use `$phased-delivery` and `$tdd` to add saved report filters. Outline the work and detail the first independently verifiable phase. Include its completion check and proposed test seam so I can approve both together. My first priority is saving and restoring one filter through the existing report screen.
+> Use `$phased-delivery` and `$tdd`. Let me save a named filter on the report screen, see my saved filters when I reopen the report, apply one, and delete one.
+
+With existing storage, the first check might be: save “Overdue”, reopen the report, and find “Overdue” in the list. Applying it and deleting it can each be reviewed later. If saving needs a new storage contract, review that first: check the code and test showing that saving “Overdue” preserves its name and criteria. No screen is needed for that review.
 
 ### You want to simplify navigation in verified phases
 
@@ -68,13 +70,15 @@ Start with a test when you can describe the expected result and how to observe i
 
 > Use `$full-cycle`. Remove “Inicio” and “Componentes” from the menu. Remove the pages and related code where they have no other uses. After login, open “Viajes a Preparar” directly.
 
-`$full-cycle` replaces listing the skills yourself. It records the starting commit, delivers in phases with `$tdd` and `$ponytail-local`, and uses `$grill-me` if product decisions are open. After you approve the final phase, it runs `$code-review` against the starting commit and the agreed requirements. You choose which findings to address. If corrections are implemented, you approve the verified result before it drafts the Gherkin scenarios.
+Both navigation prompts use the same phase boundaries. If login currently opens “Inicio”, check that retiring it sends users to “Viajes a Preparar” after login. Review the removal of “Componentes” separately if it is independent.
+
+`$full-cycle` replaces listing the skills yourself. It records the starting commit, delivers in phases with `$tdd` and `$ponytail-local`, and uses `$grilling` if product decisions are open. After you approve the final phase, it runs `$code-review` against the starting commit and the agreed requirements. You choose which findings to address. If corrections are implemented, you approve the verified result before it drafts the Gherkin scenarios.
 
 ### You’ve reviewed a phase and want the next one to start
 
 Send this as a follow-up in the active task after reviewing the completed phase and the proposed next one.
 
-> I approve the save-and-restore result. Continue with the proposed phase to rename a saved filter. I confirm the saved-filter controls on the report screen as the test seam. Verify that the new name appears when I reopen the report.
+> I approve saving a filter and seeing it listed after reload. Continue with the proposed phase to apply a saved filter. I confirm the saved-filter controls on the report screen as the test seam. Verify that applying “Overdue” shows only overdue invoices.
 
 ## Review and prepare manual QA
 

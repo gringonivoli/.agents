@@ -49,9 +49,12 @@ the affected verification, review, and approvals before advancing again.
 
 Apply together:
 
-- [`phased-delivery`](../phased-delivery/SKILL.md): phases, approvals, critical review per phase. Small change: one phase, one approval, no extra per-phase independent review.
+- [`phased-delivery`](../phased-delivery/SKILL.md): use its rules for phase boundaries, including the justification for a single phase, approval checkpoints, and proportional critical review.
 - [`tdd`](../tdd/SKILL.md): test-first. Put the proposed seams in each phase proposal; approving the phase confirms them. Pure deletions need no red test; verify with existing checks.
 - [`ponytail-local`](../ponytail-local/SKILL.md): the smallest complete implementation.
+
+Apply TDD and the smallest complete implementation within the authorized
+phase. Neither determines where the phase ends.
 
 Once the phase's tests pass, complete any behavior-preserving refactoring needed
 for its agreed outcome. Rerun the relevant tests before presenting the phase
