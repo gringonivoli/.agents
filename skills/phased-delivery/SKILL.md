@@ -28,6 +28,13 @@ next phase, even for a small change:
 3. Stop before the split leaves isolated methods, wiring, or tests that only
    make sense with the next change. Keep the implementation, tests, corrections,
    and refactoring for one result together. Files and TDD cycles are not phases.
+4. Check the opposite risk: did you split simple checks that belong to one
+   responsibility and can be verified together in the same context? Keep
+   those checks together. Separate a check that represents a substantial
+   business rule or introduces distinct complexity, risk, or dependencies.
+
+Sharing a feature or screen is not enough to merge phases. When in doubt,
+prefer separate phases for coherent, independently reviewable results.
 
 A person can review a technical contract in the diff and its tests without a
 runnable demo or a new product decision. Give even a routine contract its own
