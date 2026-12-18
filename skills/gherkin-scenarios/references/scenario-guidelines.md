@@ -18,6 +18,18 @@ specification-based instead of implying that the implementation was inspected.
 
 ## Select meaningful coverage
 
+Before selecting manual scenarios, review what the relevant automated tests
+actually assert. If the tests are unavailable, treat coverage as unknown.
+
+- Omit purely technical checks already covered by automated tests. Report
+  confirmed gaps in technical coverage separately from the manual scenarios.
+- Keep scenarios that add a distinct functional or visual check, even when
+  automated tests cover part of the behavior. When several internal failures
+  produce the same visible result, use one representative case if checking
+  that result manually adds value.
+- Unless explicitly requested, omit scenarios that require corrupting data,
+  editing the database directly, or simulating internal failures.
+
 Size the set to the requirements and risks, with no fixed minimum or maximum.
 Cover the main flows, relevant variants, and meaningful boundaries or failures.
 Each case should protect a distinct behavior or boundary. Avoid redundant cases
