@@ -12,6 +12,7 @@ In pi, `$skill` does not load a skill. Write `/skill:name` at the start of the m
 - Build agreed behavior one failing test at a time. [`$tdd`](skills/tdd/SKILL.md)
 - Review and approve an intermediate result before moving to the next phase. Combine this with `$tdd` when a phase changes behavior. [`$phased-delivery`](skills/phased-delivery/SKILL.md)
 - Run a change from first request to acceptance scenarios with phased delivery, TDD, code review, and approval of any implemented review corrections before Gherkin. [`$full-cycle`](skills/full-cycle/SKILL.md)
+- Review a non-critical change later: commit each verified phase locally, then commit applicable review fixes together. Start on a clean branch. [`$auto-full-cycle`](skills/auto-full-cycle/SKILL.md)
 - Make an intermittent bug repeatable or measure a slowdown before fixing it. [`$diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md)
 - Check a committed branch against both the repo’s standards and the originating spec. [`$code-review`](skills/code-review/SKILL.md)
 
@@ -19,7 +20,7 @@ In pi, `$skill` does not load a skill. Write `/skill:name` at the start of the m
 
 - `skills/<name>/SKILL.md` defines each skill. Some directories also contain reference material, scripts, or agent metadata.
 - The skill lockfile records installation and source metadata for managed skills. [`.skill-lock.json`](.skill-lock.json)
-- Local skills are not in the lockfile and are edited only here: `full-cycle`, `gherkin-scenarios`, `pair`, `phased-delivery`, `ponytail-local`, `research-and-learn`, `rex` and `security-review`.
+- Local skills are not in the lockfile and are edited only here: `auto-full-cycle`, `full-cycle`, `gherkin-scenarios`, `pair`, `phased-delivery`, `ponytail-local`, `research-and-learn`, `rex` and `security-review`.
 
 ## Maintaining the collection
 

@@ -74,6 +74,14 @@ Both navigation prompts use the same phase boundaries. If login currently opens 
 
 `$full-cycle` replaces listing the skills yourself. It records the starting commit, delivers in phases with `$tdd` and `$ponytail-local`, and uses `$grilling` if product decisions are open. After you approve the final phase, it runs `$code-review` against the starting commit and the agreed requirements. You choose which findings to address. If corrections are implemented, you approve the verified result before it drafts the Gherkin scenarios.
 
+### You want to review a non-critical change later, commit by commit
+
+> Use `$auto-full-cycle`. Add a button to copy the report ID and a separate button to reset the report filters to their defaults.
+
+In pi, start the message with `/skill:auto-full-cycle` instead of `Use $auto-full-cycle`.
+
+Start on the branch you want to review, with a clean working tree. Unlike `$full-cycle`, this flow approves verified results automatically. Expect one local commit for copying the ID and another for resetting filters. If the final review finds applicable fixes, they go into one additional commit. You still get questions about unresolved product decisions, a commit-by-commit summary, and functional Gherkin scenarios. Nothing is pushed.
+
 ### You’ve reviewed a phase and want the next one to start
 
 Send this as a follow-up in the active task after reviewing the completed phase and the proposed next one.
